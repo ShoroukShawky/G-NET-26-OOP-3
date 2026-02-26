@@ -5,8 +5,6 @@
         static void Main(string[] args)
         {
             #region part01
-
-            #endregion
             #region Q1
             // a)Composition ,because the parts cannot exist without the whole
 
@@ -50,8 +48,34 @@
             // because sealed only prevents inheritance,it doesn't prevent object creation
 
             #endregion
-            #region part02
             #endregion
+
+            #region part02
+            Cinema cinema = new Cinema("Galaxy");
+
+            cinema.OpenCinema();
+
+            Ticket t1 = new StandardTicket("Inception", 120, "A-5");
+            Ticket t2 = new VIPTicket("Avengers", 200, true);
+            Ticket t3 = new IMAXTicket("Dune", 150, true);
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+
+            Console.WriteLine("\n========= Statistics =========");
+            Console.WriteLine($"Total Tickets Created: {Ticket.GetTotalTicketsSold()}");
+
+            Console.WriteLine($"\nBooking Ref 1: {BookingHelper.GenerateBookingReference()}");
+            Console.WriteLine($"Booking Ref 2: {BookingHelper.GenerateBookingReference()}");
+
+            Console.WriteLine($"\nGroup Discount (5 x 100 EGP): {BookingHelper.CalcGroupDiscount(5, 100)} EGP (10% off)");
+
+            cinema.CloseCinema();
         }
+        #endregion
     }
-}
+    }
+
